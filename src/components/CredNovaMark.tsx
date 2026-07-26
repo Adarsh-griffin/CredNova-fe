@@ -5,15 +5,17 @@ type Props = {
   className?: string;
   /** Accessible label; logo is decorative next to wordmark in most layouts */
   alt?: string;
+  /** Use eager load for above-the-fold / loader contexts */
+  priority?: boolean;
 };
 
-export function CredNovaMark({ className, alt = "CredNova" }: Props) {
+export function CredNovaMark({ className, alt = "CredNova", priority = false }: Props) {
   return (
     <img
       src={CREDNOVA_LOGO_SRC}
       alt={alt}
       className={className}
-      loading="lazy"
+      loading={priority ? "eager" : "lazy"}
       decoding="async"
       draggable={false}
     />

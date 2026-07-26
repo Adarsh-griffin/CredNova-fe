@@ -42,15 +42,6 @@ import { CredNovaMark } from "@/components/CredNovaMark";
 import CredNovaMaterialLoader from "./CredNovaMaterialLoader";
 import MobileBottomNav from "./MobileBottomNav";
 
-
-const APPLY_PROCESS_MESSAGES = [
-  "Securely uploading your statement…",
-  "Extracting transactions from the PDF…",
-  "Building alternative-data signals…",
-  "Running the credit risk model…",
-  "Saving your assessment…",
-];
-
 function mapBusinessTypeToApi(raw: string): string {
   const v = raw.toLowerCase();
   if (v.includes("salaried")) return "salaried";
@@ -1139,12 +1130,7 @@ export default function CreditAIApplyPage() {
         onChange={onCameraChange}
       />
 
-      {loading ? (
-        <CredNovaMaterialLoader
-          title="Processing your application"
-          messages={APPLY_PROCESS_MESSAGES}
-        />
-      ) : null}
+      {loading ? <CredNovaMaterialLoader /> : null}
 
       {/* Mobile drawer backdrop */}
       {mobileNavOpen && (

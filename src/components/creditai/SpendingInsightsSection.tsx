@@ -4,12 +4,6 @@ import type { CreditInsightsResponse } from "@/lib/creditApi";
 import CredNovaMaterialLoader from "./CredNovaMaterialLoader";
 import CreditScoreTipFlashCards from "./CreditScoreTipFlashCards";
 
-const INSIGHTS_LOADING_MESSAGES = [
-  "Analysing spending categories…",
-  "Preparing credit tips…",
-  "Almost there…",
-];
-
 const PIE_COLORS = ["#5B87B7", "#4CAFA0", "#f59e0b", "#ef4444", "#8b5cf6", "#06b6d4", "#ec4899", "#64748b"];
 
 type Props = {
@@ -28,7 +22,7 @@ export default function SpendingInsightsSection({ insights, loading, error }: Pr
             Spending & credit insights
           </h2>
         </div>
-        <CredNovaMaterialLoader variant="section" title="Insights" messages={INSIGHTS_LOADING_MESSAGES} />
+        <CredNovaMaterialLoader variant="section" />
       </div>
     );
   }

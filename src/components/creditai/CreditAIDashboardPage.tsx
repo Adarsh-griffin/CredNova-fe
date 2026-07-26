@@ -27,7 +27,7 @@ import {
 } from "@/lib/creditApi";
 import StatementAnalysisSection from "./StatementAnalysisSection";
 import WorkflowPipelineBanner from "./WorkflowPipelineBanner";
-import ChartBlocksSkeleton from "./ChartBlocksSkeleton";
+import CredNovaMaterialLoader from "./CredNovaMaterialLoader";
 import { WirelyArcGauge } from "./WirelyArcGauge";
 import MobileBottomNav from "./MobileBottomNav";
 
@@ -315,11 +315,7 @@ export default function CreditAIDashboardPage() {
   }, [data]);
 
   if (!data?.model_output) {
-    return (
-      <div className="wirely-root wirely-loading-screen">
-        <div className="wirely-spinner" />
-      </div>
-    );
+    return <CredNovaMaterialLoader />;
   }
 
   // FE-1: safe fallback — handles both remote model keys (credit_score) and
@@ -709,7 +705,7 @@ export default function CreditAIDashboardPage() {
         {activeSection === "insights" ? (
           <>
             <WorkflowPipelineBanner />
-            <Suspense fallback={<ChartBlocksSkeleton />}>
+            <Suspense fallback={<CredNovaMaterialLoader variant="section" />}>
               <MlScoringCharts
                 modelPayload={data.model_payload}
                 modelOutput={{
@@ -731,13 +727,7 @@ export default function CreditAIDashboardPage() {
               riskProbability={risk_probability}
               statementRowCount={kpiTxnRows}
             />
-            <Suspense
-              fallback={
-                <div className="wirely-card" style={{ marginTop: 20, padding: 24, textAlign: "center" }}>
-                  <span className="wirely-contact__meta">Loading spending charts…</span>
-                </div>
-              }
-            >
+            <Suspense fallback={<CredNovaMaterialLoader variant="section" />}>
               <AnalysisSpendingPanel insights={insights} loading={insightsLoading} error={insightsError} />
             </Suspense>
           </>
@@ -775,7 +765,7 @@ export default function CreditAIDashboardPage() {
             ) : null}
             {activeSection === "insights" ? (
               <div className="cred-rail-spending-panel">
-                <Suspense fallback={<ChartBlocksSkeleton />}>
+                <Suspense fallback={<CredNovaMaterialLoader variant="section" />}>
                   <AnalysisSpendingPanel insights={insights} loading={insightsLoading} error={insightsError} />
                 </Suspense>
               </div>

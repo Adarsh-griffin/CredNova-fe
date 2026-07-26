@@ -90,18 +90,7 @@ export default function App() {
           path="/credit-ai/dashboard"
           element={
             <ProtectedRoute>
-              <Suspense
-                fallback={
-                  <CredNovaMaterialLoader
-                    title="CredNova"
-                    messages={[
-                      "Loading your portfolio…",
-                      "Fetching charts and insights…",
-                      "Almost ready…",
-                    ]}
-                  />
-                }
-              >
+              <Suspense fallback={<CredNovaMaterialLoader />}>
                 <CreditAIDashboardPage />
               </Suspense>
             </ProtectedRoute>

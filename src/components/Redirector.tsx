@@ -3,6 +3,7 @@ import { useAuth, useUser } from "@clerk/clerk-react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { API_BASE } from "@/lib/apiBase";
 import { toast } from "sonner";
+import CredNovaMaterialLoader from "@/components/creditai/CredNovaMaterialLoader";
 
 export default function Redirector() {
   const { isSignedIn } = useAuth();
@@ -83,17 +84,12 @@ export default function Redirector() {
   }, [isSignedIn, user, navigate]);
 
   if (loading) {
-    return (
-      <div className="wirely-root wirely-loading-screen !flex-col gap-6">
-        <div className="wirely-spinner" />
-        <p className="text-[15px] font-medium text-[#6b7a90]">Setting up your account…</p>
-      </div>
-    );
+    return <CredNovaMaterialLoader />;
   }
 
   if (error) {
     return (
-      <div className="wirely-root wirely-loading-screen !flex-col gap-6 px-6">
+      <div className="wirely-root crednova-loader--fullscreen !relative !inset-auto min-h-screen flex items-center justify-center px-6">
         <div className="wirely-card max-w-md text-center">
           <p className="text-[15px] font-medium text-red-600 mb-4">{error}</p>
           <button type="button" onClick={() => navigate("/profile")} className="wirely-btn">

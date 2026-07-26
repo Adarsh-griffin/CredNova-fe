@@ -1,6 +1,6 @@
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
 import type { CreditInsightsResponse } from "@/lib/creditApi";
-import ChartBlocksSkeleton from "./ChartBlocksSkeleton";
+import CredNovaMaterialLoader from "./CredNovaMaterialLoader";
 
 const COLORS = ["#4A63E0", "#1FB8A6", "#C6862A", "#D6544C", "#8B6BDE"];
 type Props = { insights: CreditInsightsResponse | null; loading: boolean; error: string | null; className?: string };
@@ -8,7 +8,7 @@ type Props = { insights: CreditInsightsResponse | null; loading: boolean; error:
 /** Shared category-spend donut and data table for Analysis and Insights. */
 export default function AnalysisSpendingPanel({ insights, loading, error, className = "" }: Props) {
   if (loading) {
-    return <ChartBlocksSkeleton />;
+    return <CredNovaMaterialLoader variant="section" className={className} />;
   }
 
   if (error) {
